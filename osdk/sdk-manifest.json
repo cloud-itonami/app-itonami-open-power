@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-power-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOpenPower",
+  "ontologySha256": "96e119001a00bd9e2f9c3384446243d910a85b13782f65c2cc33601e19a6c1c5",
+  "ontologyMetadataSha256": "369f9c36cdfabb415cf2183e222a55dcfdc608fa0decc9ff0969d093f452b6d1",
+  "sdkTreeSha256": "93cbfa47fa8cee43d350e0ed85aff06b8c46ea12a5cf70e2322021cdf7846e24",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "473cb3b3f847e7299b254a0b8b79507ce4a1feef93bfef2334bf1e0994c76e17"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f73bbe517389bb67244edeeb6cc499ad044fb17757b0fd0c92696f8b328a7f61"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "686eb34e02bcd7cafb9b19afc858776ddf7ec696ac05c95080202178c2f70587"
+    },
+    {
+      "path": "sdk/ontology/actions/decommissionGridAsset.ts",
+      "sha256": "b31ca1d7663206decc675e25234772c9d83c8dd90ac52f3c4f23e8661714ec9f"
+    },
+    {
+      "path": "sdk/ontology/actions/defineFeeder.ts",
+      "sha256": "cc45512ae9f9305264cac93a73d7f9435199891207139151385ccbe58417e2a2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMeterReading.ts",
+      "sha256": "951e9a480d36fe35b044266f08e95ca70e564e7f30df79726fa1f24a3291eba9"
+    },
+    {
+      "path": "sdk/ontology/actions/reportOutage.ts",
+      "sha256": "fa2c82084bdfb5ceffdea6413120246df5b896b78e4c8506c6f9e4886be20d82"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleTransformerMaintenance.ts",
+      "sha256": "256a9a8c47730bff10f367225ad5e2216665ac6caf87b2797c7dede07d82d577"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ec1c6aedbb2e5f912eb50322a5a53915f3e138bb1d20e5e4db5ecd0f6b6bf414"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6e982311caa6acf2b0051f0d9f9ae0927f304addb86eb0ad3cbba7fdb8925d47"
+    },
+    {
+      "path": "sdk/ontology/objects/DistributionTransformer.ts",
+      "sha256": "537da3c458975121e6038bceb221d04aedeff0f2dc4ae61bd0dcefa7a14a5624"
+    },
+    {
+      "path": "sdk/ontology/objects/Feeder.ts",
+      "sha256": "937c408d5abb2a852a5ad20a5273e98c58536d1eb10553cbf2bab8fa3d1c95e8"
+    },
+    {
+      "path": "sdk/ontology/objects/GridAsset.ts",
+      "sha256": "1267faa8e77d8c18f652f9f599acaa0aac6c7566e4bc89d8bb249dec1526b033"
+    },
+    {
+      "path": "sdk/ontology/objects/MeterReading.ts",
+      "sha256": "302c5e0376c71bbe82c09156d19af6615fdd795b1a74b26c14132e75e4d1b2fb"
+    },
+    {
+      "path": "sdk/ontology/objects/OutageEvent.ts",
+      "sha256": "b32f51eb289fb30c6de23586c6d3266d216c8faa2c41c440b8daa6cc1eab43b0"
+    },
+    {
+      "path": "sdk/ontology/objects/Substation.ts",
+      "sha256": "b0a7e0aac57c1430b7a4d539a5cb0b26b208a3d21afa763331d23ca2464a92d2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
