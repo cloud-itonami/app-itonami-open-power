@@ -2,7 +2,7 @@
   "actionTypes": {
     "decommission-grid-asset": {
       "apiName": "decommission-grid-asset",
-      "description": "Marks a grid asset as decommissioned and records the decommission date.",
+      "description": "Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.",
       "displayName": "Decommission Grid Asset",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "assetTag": {
+        "assetType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetTag",
+          "displayName": "AssetType",
           "required": true,
           "typeClasses": []
         },
-        "conditionScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConditionScore",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -35,15 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decommissionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecommissionDate",
           "required": true,
           "typeClasses": []
         },
@@ -91,6 +82,24 @@
               }
             }
           }
+        },
+        "geographicLat": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GeographicLat",
+          "required": false,
+          "typeClasses": []
+        },
+        "geographicLon": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GeographicLon",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -136,12 +145,39 @@
           "required": true,
           "typeClasses": []
         },
-        "isInService": {
+        "isCritical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsInService",
+          "displayName": "IsCritical",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastMaintenanceDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastMaintenanceDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "define-feeder": {
       "apiName": "define-feeder",
-      "description": "Registers a new feeder line in the distribution grid and associates it with a parent substation.",
+      "description": "Create and register a new distribution feeder linked to a parent substation, validating voltage and capacity parameters.",
       "displayName": "Define Feeder",
       "operations": [
         {
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -232,12 +277,12 @@
             }
           }
         },
-        "feederCode": {
+        "feederType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FeederCode",
+          "displayName": "FeederType",
           "required": true,
           "typeClasses": []
         },
@@ -276,15 +321,6 @@
             }
           }
         },
-        "isUnderMaintenance": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsUnderMaintenance",
-          "required": false,
-          "typeClasses": []
-        },
         "lastInspectionDate": {
           "dataType": {
             "type": "timestamp"
@@ -309,7 +345,34 @@
           },
           "description": "",
           "displayName": "MaxLoadAmps",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +399,7 @@
     },
     "record-meter-reading": {
       "apiName": "record-meter-reading",
-      "description": "Logs a new meter reading against a feeder and validates the reading quality classification.",
+      "description": "Log a new meter reading against a distribution transformer, validating reading value and timestamp.",
       "displayName": "Record Meter Reading",
       "operations": [
         {
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,30 +515,30 @@
           "required": false,
           "typeClasses": []
         },
-        "kwhConsumed": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "KwhConsumed",
-          "required": true,
-          "typeClasses": []
-        },
-        "meterSerial": {
+        "meterId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeterSerial",
+          "displayName": "MeterId",
           "required": true,
           "typeClasses": []
         },
-        "readingQuality": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReadingQuality",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qualityFlag": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QualityFlag",
           "required": false,
           "typeClasses": []
         },
@@ -477,6 +549,24 @@
           "description": "",
           "displayName": "ReadingTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "readingValueKwh": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReadingValueKwh",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +593,7 @@
     },
     "report-outage": {
       "apiName": "report-outage",
-      "description": "Creates a new outage event record and classifies it according to the DMN outage-class decision table.",
+      "description": "Record a new outage event with start time, severity classification, and affected asset references.",
       "displayName": "Report Outage",
       "operations": [
         {
@@ -518,6 +608,15 @@
           },
           "description": "",
           "displayName": "AffectedCustomersCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -530,21 +629,21 @@
           "required": true,
           "typeClasses": []
         },
+        "durationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationMinutes",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EndTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -628,22 +727,49 @@
           "required": false,
           "typeClasses": []
         },
-        "outageClassification": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutageClassification",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "startTimestamp": {
+        "outageEndTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartTimestamp",
+          "displayName": "OutageEndTime",
           "required": true,
+          "typeClasses": []
+        },
+        "outageStartTime": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OutageStartTime",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Severity",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +796,7 @@
     },
     "schedule-transformer-maintenance": {
       "apiName": "schedule-transformer-maintenance",
-      "description": "Updates the maintenance date on a distribution transformer and flags maintenance status.",
+      "description": "Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.",
       "displayName": "Schedule Transformer Maintenance",
       "operations": [
         {
@@ -679,13 +805,13 @@
         }
       ],
       "parameters": {
-        "capacityKva": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapacityKva",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -777,22 +903,22 @@
             }
           }
         },
-        "isFaulty": {
+        "isDecommissioned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFaulty",
+          "displayName": "IsDecommissioned",
           "required": false,
           "typeClasses": []
         },
-        "lastMaintenanceDate": {
+        "name": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastMaintenanceDate",
-          "required": false,
+          "displayName": "Name",
+          "required": true,
           "typeClasses": []
         },
         "oilTemperatureCelsius": {
@@ -801,16 +927,52 @@
           },
           "description": "",
           "displayName": "OilTemperatureCelsius",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "transformerCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TransformerCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "primaryVoltageKv": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PrimaryVoltageKv",
           "required": true,
+          "typeClasses": []
+        },
+        "ratedCapacityKva": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RatedCapacityKva",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "secondaryVoltageV": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SecondaryVoltageV",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-open-power under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DistributionTransformer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1111,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentSubstation",
+          "apiName": "parentFeeder",
           "cardinality": "ONE",
-          "displayName": "parentSubstation",
+          "displayName": "parentFeeder",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Substation.substation-distribution-transformer.DistributionTransformer",
-          "objectTypeApiName": "Substation",
+          "linkTypeRid": "ri.Feeder.feeder-distribution-transformer.DistributionTransformer",
+          "objectTypeApiName": "Feeder",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "meterReadingRecords",
+          "cardinality": "MANY",
+          "displayName": "meterReadingRecords",
+          "linkTypeRid": "ri.DistributionTransformer.distribution-transformer-meter-reading.MeterReading",
+          "objectTypeApiName": "MeterReading",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1132,7 @@
         "aliases": [],
         "apiName": "DistributionTransformer",
         "datasources": [],
-        "description": "A distribution transformer that steps down voltage from medium to low voltage for customer supply.",
+        "description": "A distribution transformer that steps down voltage from medium to low voltage for consumer delivery.",
         "displayName": "Distribution Transformer",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1142,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityKva": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CapacityKva",
-            "rid": "ri.DistributionTransformer.capacityKva",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DistributionTransformer.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1052,24 +1214,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFaulty": {
+          "isDecommissioned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFaulty",
-            "rid": "ri.DistributionTransformer.isFaulty",
+            "displayName": "IsDecommissioned",
+            "rid": "ri.DistributionTransformer.isDecommissioned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaintenanceDate": {
+          "name": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastMaintenanceDate",
-            "rid": "ri.DistributionTransformer.lastMaintenanceDate",
+            "displayName": "Name",
+            "rid": "ri.DistributionTransformer.name",
             "status": {
               "type": "active"
             },
@@ -1088,12 +1250,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transformerCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TransformerCode",
-            "rid": "ri.DistributionTransformer.transformerCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DistributionTransformer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "primaryVoltageKv": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PrimaryVoltageKv",
+            "rid": "ri.DistributionTransformer.primaryVoltageKv",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratedCapacityKva": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RatedCapacityKva",
+            "rid": "ri.DistributionTransformer.ratedCapacityKva",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DistributionTransformer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "secondaryVoltageV": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SecondaryVoltageV",
+            "rid": "ri.DistributionTransformer.secondaryVoltageV",
             "status": {
               "type": "active"
             },
@@ -1134,7 +1344,7 @@
     "Feeder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,19 +1362,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "outageRecords",
+          "apiName": "transformerRecords",
           "cardinality": "MANY",
-          "displayName": "outageRecords",
-          "linkTypeRid": "ri.Feeder.feeder-outage-event.OutageEvent",
-          "objectTypeApiName": "OutageEvent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "meterReadingRecords",
-          "cardinality": "MANY",
-          "displayName": "meterReadingRecords",
-          "linkTypeRid": "ri.Feeder.feeder-meter-reading.MeterReading",
-          "objectTypeApiName": "MeterReading",
+          "displayName": "transformerRecords",
+          "linkTypeRid": "ri.Feeder.feeder-distribution-transformer.DistributionTransformer",
+          "objectTypeApiName": "DistributionTransformer",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1374,7 @@
         "aliases": [],
         "apiName": "Feeder",
         "datasources": [],
-        "description": "A distribution feeder line that delivers power from a substation to downstream loads.",
+        "description": "A distribution feeder that branches from a substation and delivers power to downstream grid assets and consumers.",
         "displayName": "Feeder",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1384,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Feeder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1230,12 +1444,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feederCode": {
+          "feederType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FeederCode",
-            "rid": "ri.Feeder.feederCode",
+            "displayName": "FeederType",
+            "rid": "ri.Feeder.feederType",
             "status": {
               "type": "active"
             },
@@ -1248,18 +1462,6 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.Feeder.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isUnderMaintenance": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsUnderMaintenance",
-            "rid": "ri.Feeder.isUnderMaintenance",
             "status": {
               "type": "active"
             },
@@ -1302,6 +1504,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "name": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Name",
+            "rid": "ri.Feeder.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Feeder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Feeder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1336,7 +1574,7 @@
     "GridAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,10 +1583,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "substationRecords",
+          "apiName": "outageEventRecords",
           "cardinality": "MANY",
-          "displayName": "substationRecords",
-          "linkTypeRid": "ri.GridAsset.grid-asset-substation.Substation",
+          "displayName": "outageEventRecords",
+          "linkTypeRid": "ri.GridAsset.grid-asset-outage-event.OutageEvent",
+          "objectTypeApiName": "OutageEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "parentSubstation",
+          "cardinality": "ONE",
+          "displayName": "parentSubstation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Substation.substation-grid-asset.GridAsset",
           "objectTypeApiName": "Substation",
           "status": "ACTIVE"
         }
@@ -1357,7 +1604,7 @@
         "aliases": [],
         "apiName": "GridAsset",
         "datasources": [],
-        "description": "A generic grid asset record used for inventory tracking across substations, feeders, and transformers.",
+        "description": "A generic grid asset such as a circuit breaker, switch, pole, or cable segment within the distribution network.",
         "displayName": "Grid Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1367,24 +1614,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assetTag": {
+          "assetType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetTag",
-            "rid": "ri.GridAsset.assetTag",
+            "displayName": "AssetType",
+            "rid": "ri.GridAsset.assetType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "conditionScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ConditionScore",
-            "rid": "ri.GridAsset.conditionScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GridAsset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1397,18 +1644,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.GridAsset.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "decommissionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DecommissionDate",
-            "rid": "ri.GridAsset.decommissionDate",
             "status": {
               "type": "active"
             },
@@ -1451,6 +1686,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "geographicLat": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GeographicLat",
+            "rid": "ri.GridAsset.geographicLat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "geographicLon": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GeographicLon",
+            "rid": "ri.GridAsset.geographicLon",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1475,12 +1734,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isInService": {
+          "isCritical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsInService",
-            "rid": "ri.GridAsset.isInService",
+            "displayName": "IsCritical",
+            "rid": "ri.GridAsset.isCritical",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastMaintenanceDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastMaintenanceDate",
+            "rid": "ri.GridAsset.lastMaintenanceDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GridAsset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GridAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1521,7 +1816,7 @@
     "MeterReading": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,12 +1825,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentFeeder",
+          "apiName": "parentTransformer",
           "cardinality": "ONE",
-          "displayName": "parentFeeder",
+          "displayName": "parentTransformer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Feeder.feeder-meter-reading.MeterReading",
-          "objectTypeApiName": "Feeder",
+          "linkTypeRid": "ri.DistributionTransformer.distribution-transformer-meter-reading.MeterReading",
+          "objectTypeApiName": "DistributionTransformer",
           "status": "ACTIVE"
         }
       ],
@@ -1543,7 +1838,7 @@
         "aliases": [],
         "apiName": "MeterReading",
         "datasources": [],
-        "description": "A recorded meter reading from a distribution transformer or customer meter.",
+        "description": "A recorded meter reading capturing energy consumption data at a specific point in time for billing and load analysis.",
         "displayName": "Meter Reading",
         "icon": {
           "color": "#2D72D2",
@@ -1553,6 +1848,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeterReading.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1625,36 +1932,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kwhConsumed": {
+          "meterId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "KwhConsumed",
-            "rid": "ri.MeterReading.kwhConsumed",
+            "displayName": "MeterId",
+            "rid": "ri.MeterReading.meterId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meterSerial": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeterSerial",
-            "rid": "ri.MeterReading.meterSerial",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeterReading.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "readingQuality": {
+          "qualityFlag": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReadingQuality",
-            "rid": "ri.MeterReading.readingQuality",
+            "displayName": "QualityFlag",
+            "rid": "ri.MeterReading.qualityFlag",
             "status": {
               "type": "active"
             },
@@ -1667,6 +1974,30 @@
             },
             "displayName": "ReadingTimestamp",
             "rid": "ri.MeterReading.readingTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "readingValueKwh": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReadingValueKwh",
+            "rid": "ri.MeterReading.readingValueKwh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeterReading.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1707,7 +2038,7 @@
     "OutageEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1716,12 +2047,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentFeeder",
+          "apiName": "parentGridAsset",
           "cardinality": "ONE",
-          "displayName": "parentFeeder",
+          "displayName": "parentGridAsset",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Feeder.feeder-outage-event.OutageEvent",
-          "objectTypeApiName": "Feeder",
+          "linkTypeRid": "ri.GridAsset.grid-asset-outage-event.OutageEvent",
+          "objectTypeApiName": "GridAsset",
           "status": "ACTIVE"
         }
       ],
@@ -1729,7 +2060,7 @@
         "aliases": [],
         "apiName": "OutageEvent",
         "datasources": [],
-        "description": "A recorded power outage event affecting one or more feeders or substations.",
+        "description": "A recorded power outage event tracking the occurrence, scope, and resolution of a distribution grid interruption.",
         "displayName": "Outage Event",
         "icon": {
           "color": "#2D72D2",
@@ -1751,6 +2082,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OutageEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1763,24 +2106,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "durationMinutes": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.OutageEvent.egressPermitted",
+            "displayName": "DurationMinutes",
+            "rid": "ri.OutageEvent.durationMinutes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endTimestamp": {
+          "egressPermitted": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "EndTimestamp",
-            "rid": "ri.OutageEvent.endTimestamp",
+            "displayName": "EgressPermitted",
+            "rid": "ri.OutageEvent.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1835,24 +2178,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outageClassification": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutageClassification",
-            "rid": "ri.OutageEvent.outageClassification",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OutageEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startTimestamp": {
+          "outageEndTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartTimestamp",
-            "rid": "ri.OutageEvent.startTimestamp",
+            "displayName": "OutageEndTime",
+            "rid": "ri.OutageEvent.outageEndTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outageStartTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OutageStartTime",
+            "rid": "ri.OutageEvent.outageStartTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OutageEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.OutageEvent.severity",
             "status": {
               "type": "active"
             },
@@ -1893,7 +2272,7 @@
     "Substation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1910,20 +2289,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "transformerRecords",
+          "apiName": "gridAssetRecords",
           "cardinality": "MANY",
-          "displayName": "transformerRecords",
-          "linkTypeRid": "ri.Substation.substation-distribution-transformer.DistributionTransformer",
-          "objectTypeApiName": "DistributionTransformer",
+          "displayName": "gridAssetRecords",
+          "linkTypeRid": "ri.Substation.substation-grid-asset.GridAsset",
+          "objectTypeApiName": "GridAsset",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentGridAsset",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "parentGridAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GridAsset.grid-asset-substation.Substation",
-          "objectTypeApiName": "GridAsset",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-power-distribution-grid-to-repository-anchor.Substation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-power-distribution-grid-to-canonical-parent.Substation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2319,7 @@
         "aliases": [],
         "apiName": "Substation",
         "datasources": [],
-        "description": "A physical substation node in the distribution grid that transforms and distributes power to downstream feeders.",
+        "description": "A physical substation in the distribution grid that houses transformers and serves as a node connecting upstream transmission to downstream feeders.",
         "displayName": "Substation",
         "icon": {
           "color": "#2D72D2",
@@ -1941,12 +2329,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityKva": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Substation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityMva": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CapacityKva",
-            "rid": "ri.Substation.capacityKva",
+            "displayName": "CapacityMva",
+            "rid": "ri.Substation.capacityMva",
             "status": {
               "type": "active"
             },
@@ -2025,24 +2425,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Substation.isActive",
+            "displayName": "IsOperational",
+            "rid": "ri.Substation.isOperational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "substationCode": {
+          "name": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubstationCode",
-            "rid": "ri.Substation.substationCode",
+            "displayName": "Name",
+            "rid": "ri.Substation.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Substation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Substation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2515,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openPowerDistributionGridGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "openPowerDistributionGridGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-power-distribution-grid-to-repository-anchor.Substation",
+          "objectTypeApiName": "Substation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openPowerDistributionGridDomainItems",
+          "cardinality": "MANY",
+          "displayName": "openPowerDistributionGridDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-power-distribution-grid-to-canonical-parent.Substation",
+          "objectTypeApiName": "Substation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOpenPower",
-    "description": "Ontology for power distribution grid design and operations covering substations, feeders, outage management, and metering within the Itonami open-power platform.",
+    "description": "Ontology for power distribution grid design and operations covering substations, feeders, transformers, grid assets, meter readings, and outage events.",
     "displayName": "Open Power Distribution Grid",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-power-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

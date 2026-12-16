@@ -14,8 +14,14 @@ export namespace reportOutage {
     affectedCustomersCount: {
       displayName: 'AffectedCustomersCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +29,17 @@ export namespace reportOutage {
       nullable: false;
       type: 'timestamp';
     };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endTimestamp: {
-      displayName: 'EndTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,17 +65,35 @@ export namespace reportOutage {
       nullable: true;
       type: 'boolean';
     };
-    outageClassification: {
-      displayName: 'OutageClassification';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    startTimestamp: {
-      displayName: 'StartTimestamp';
+    outageEndTime: {
+      displayName: 'OutageEndTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    outageStartTime: {
+      displayName: 'OutageStartTime';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severity: {
+      displayName: 'Severity';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,18 @@ export namespace reportOutage {
   };
 
   /**
-   * Creates a new outage event record and classifies it according to the DMN outage-class decision table.
+   * Record a new outage event with start time, severity classification, and affected asset references.
    */
   export interface Params {
-    readonly affectedCustomersCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly affectedCustomersCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly endTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +131,15 @@ export namespace reportOutage {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly outageClassification: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly outageEndTime: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly outageStartTime: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severity?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace reportOutage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new outage event record and classifies it according to the DMN outage-class decision table.
+     * Record a new outage event with start time, severity classification, and affected asset references.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reportOutage.Params,
@@ -132,29 +164,33 @@ export namespace reportOutage {
 }
 
 /**
- * Creates a new outage event record and classifies it according to the DMN outage-class decision table.
+ * Record a new outage event with start time, severity classification, and affected asset references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [affectedCustomersCount]
+ * @param {ActionParam.PrimitiveType<"integer">} affectedCustomersCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} endTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} outageClassification
- * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} outageEndTime
+ * @param {ActionParam.PrimitiveType<"timestamp">} outageStartTime
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [severity]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reportOutage extends ActionDefinition<reportOutage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reportOutage';
-    description: 'Creates a new outage event record and classifies it according to the DMN outage-class decision table.';
+    description: 'Record a new outage event with start time, severity classification, and affected asset references.';
     displayName: 'Report Outage';
     modifiedEntities: {
       OutageEvent: {

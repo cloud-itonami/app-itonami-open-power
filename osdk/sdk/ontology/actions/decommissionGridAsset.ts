@@ -11,26 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace decommissionGridAsset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetTag: {
-      displayName: 'AssetTag';
+    assetType: {
+      displayName: 'AssetType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    conditionScore: {
-      displayName: 'ConditionScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    decommissionDate: {
-      displayName: 'DecommissionDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -53,6 +47,18 @@ export namespace decommissionGridAsset {
       nullable: false;
       type: 'string';
     };
+    geographicLat: {
+      displayName: 'GeographicLat';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    geographicLon: {
+      displayName: 'GeographicLon';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,11 +71,29 @@ export namespace decommissionGridAsset {
       nullable: false;
       type: 'timestamp';
     };
-    isInService: {
-      displayName: 'IsInService';
+    isCritical: {
+      displayName: 'IsCritical';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastMaintenanceDate: {
+      displayName: 'LastMaintenanceDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,14 @@ export namespace decommissionGridAsset {
   };
 
   /**
-   * Marks a grid asset as decommissioned and records the decommission date.
+   * Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.
    */
   export interface Params {
-    readonly assetTag: ActionParam.PrimitiveType<'string'>;
+    readonly assetType: ActionParam.PrimitiveType<'string'>;
 
-    readonly conditionScore?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decommissionDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +125,21 @@ export namespace decommissionGridAsset {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly geographicLat?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly geographicLon?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly installDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isInService?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCritical?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastMaintenanceDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace decommissionGridAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a grid asset as decommissioned and records the decommission date.
+     * Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: decommissionGridAsset.Params,
@@ -132,29 +164,33 @@ export namespace decommissionGridAsset {
 }
 
 /**
- * Marks a grid asset as decommissioned and records the decommission date.
+ * Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetTag
- * @param {ActionParam.PrimitiveType<"integer">} [conditionScore]
+ * @param {ActionParam.PrimitiveType<"string">} assetType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} decommissionDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [geographicLat]
+ * @param {ActionParam.PrimitiveType<"double">} [geographicLon]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} installDate
- * @param {ActionParam.PrimitiveType<"boolean">} [isInService]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCritical]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastMaintenanceDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface decommissionGridAsset extends ActionDefinition<decommissionGridAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'decommissionGridAsset';
-    description: 'Marks a grid asset as decommissioned and records the decommission date.';
+    description: 'Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.';
     displayName: 'Decommission Grid Asset';
     modifiedEntities: {
       GridAsset: {

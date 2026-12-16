@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scheduleTransformerMaintenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacityKva: {
-      displayName: 'CapacityKva';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +47,53 @@ export namespace scheduleTransformerMaintenance {
       nullable: false;
       type: 'string';
     };
-    isFaulty: {
-      displayName: 'IsFaulty';
+    isDecommissioned: {
+      displayName: 'IsDecommissioned';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastMaintenanceDate: {
-      displayName: 'LastMaintenanceDate';
+    name: {
+      displayName: 'Name';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     oilTemperatureCelsius: {
       displayName: 'OilTemperatureCelsius';
       multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    primaryVoltageKv: {
+      displayName: 'PrimaryVoltageKv';
+      multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    transformerCode: {
-      displayName: 'TransformerCode';
+    ratedCapacityKva: {
+      displayName: 'RatedCapacityKva';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    secondaryVoltageV: {
+      displayName: 'SecondaryVoltageV';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,10 @@ export namespace scheduleTransformerMaintenance {
   };
 
   /**
-   * Updates the maintenance date on a distribution transformer and flags maintenance status.
+   * Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.
    */
   export interface Params {
-    readonly capacityKva: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +125,21 @@ export namespace scheduleTransformerMaintenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFaulty?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDecommissioned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastMaintenanceDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly name: ActionParam.PrimitiveType<'string'>;
 
-    readonly oilTemperatureCelsius: ActionParam.PrimitiveType<'double'>;
+    readonly oilTemperatureCelsius?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly transformerCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly primaryVoltageKv: ActionParam.PrimitiveType<'double'>;
+
+    readonly ratedCapacityKva: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly secondaryVoltageV?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace scheduleTransformerMaintenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the maintenance date on a distribution transformer and flags maintenance status.
+     * Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scheduleTransformerMaintenance.Params,
@@ -132,29 +164,33 @@ export namespace scheduleTransformerMaintenance {
 }
 
 /**
- * Updates the maintenance date on a distribution transformer and flags maintenance status.
+ * Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} capacityKva
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFaulty]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMaintenanceDate]
- * @param {ActionParam.PrimitiveType<"double">} oilTemperatureCelsius
- * @param {ActionParam.PrimitiveType<"string">} transformerCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDecommissioned]
+ * @param {ActionParam.PrimitiveType<"string">} name
+ * @param {ActionParam.PrimitiveType<"double">} [oilTemperatureCelsius]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} primaryVoltageKv
+ * @param {ActionParam.PrimitiveType<"double">} ratedCapacityKva
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [secondaryVoltageV]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface scheduleTransformerMaintenance extends ActionDefinition<scheduleTransformerMaintenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scheduleTransformerMaintenance';
-    description: 'Updates the maintenance date on a distribution transformer and flags maintenance status.';
+    description: 'Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.';
     displayName: 'Schedule Transformer Maintenance';
     modifiedEntities: {
       DistributionTransformer: {
