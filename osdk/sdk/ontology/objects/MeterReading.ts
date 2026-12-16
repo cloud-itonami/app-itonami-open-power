@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Feeder } from './Feeder.js';
+import type { DistributionTransformer } from './DistributionTransformer.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace MeterReading {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEstimated'
-    | 'kwhConsumed'
-    | 'meterSerial'
-    | 'readingQuality'
+    | 'meterId'
+    | 'ontologyVerificationState'
+    | 'qualityFlag'
     | 'readingTimestamp'
+    | 'readingValueKwh'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentFeeder: $SingleLinkAccessor<Feeder>;
+    readonly parentTransformer: $SingleLinkAccessor<DistributionTransformer>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace MeterReading {
     /**
      *   property status: active
      *
-     *   display name: 'KwhConsumed'
+     *   display name: 'MeterId'
      */
-    readonly kwhConsumed: $PropType['double'] | undefined;
+    readonly meterId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeterSerial'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meterSerial: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadingQuality'
+     *   display name: 'QualityFlag'
      */
-    readonly readingQuality: $PropType['string'] | undefined;
+    readonly qualityFlag: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReadingTimestamp'
      */
     readonly readingTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReadingValueKwh'
+     */
+    readonly readingValueKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MeterReading extends $ObjectTypeDefinition {
     strictProps: MeterReading.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeterReading';
-    description: 'A recorded meter reading from a distribution transformer or customer meter.';
+    description: 'A recorded meter reading capturing energy consumption data at a specific point in time for billing and load analysis.';
     displayName: 'Meter Reading';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MeterReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentFeeder: $ObjectMetadata.Link<Feeder, false>;
+      parentTransformer: $ObjectMetadata.Link<DistributionTransformer, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface MeterReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KwhConsumed'
+       *   display name: 'MeterId'
        */
-      kwhConsumed: $PropertyDef<'double', 'nullable', 'single'>;
+      meterId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeterSerial'
+       *   display name: 'OntologyVerificationState'
        */
-      meterSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingQuality'
+       *   display name: 'QualityFlag'
        */
-      readingQuality: $PropertyDef<'string', 'nullable', 'single'>;
+      qualityFlag: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReadingTimestamp'
        */
       readingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReadingValueKwh'
+       */
+      readingValueKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Feeder } from './Feeder.js';
+import type { GridAsset } from './GridAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,24 @@ import type {
 export namespace OutageEvent {
   export type PropertyKeys =
     | 'affectedCustomersCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationMinutes'
     | 'egressPermitted'
-    | 'endTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'outageClassification'
-    | 'startTimestamp'
+    | 'ontologyVerificationState'
+    | 'outageEndTime'
+    | 'outageStartTime'
+    | 'repositoryAnchorId'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentFeeder: $SingleLinkAccessor<Feeder>;
+    readonly parentGridAsset: $SingleLinkAccessor<GridAsset>;
   }
 
   export interface Props {
@@ -44,21 +48,27 @@ export namespace OutageEvent {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DurationMinutes'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndTimestamp'
+     *   display name: 'EgressPermitted'
      */
-    readonly endTimestamp: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +96,33 @@ export namespace OutageEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OutageClassification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outageClassification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartTimestamp'
+     *   display name: 'OutageEndTime'
      */
-    readonly startTimestamp: $PropType['timestamp'] | undefined;
+    readonly outageEndTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutageStartTime'
+     */
+    readonly outageStartTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface OutageEvent extends $ObjectTypeDefinition {
     strictProps: OutageEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OutageEvent';
-    description: 'A recorded power outage event affecting one or more feeders or substations.';
+    description: 'A recorded power outage event tracking the occurrence, scope, and resolution of a distribution grid interruption.';
     displayName: 'Outage Event';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface OutageEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentFeeder: $ObjectMetadata.Link<Feeder, false>;
+      parentGridAsset: $ObjectMetadata.Link<GridAsset, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,21 +195,27 @@ export interface OutageEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DurationMinutes'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndTimestamp'
+       *   display name: 'EgressPermitted'
        */
-      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +243,33 @@ export interface OutageEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutageClassification'
+       *   display name: 'OntologyVerificationState'
        */
-      outageClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartTimestamp'
+       *   display name: 'OutageEndTime'
        */
-      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      outageEndTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutageStartTime'
+       */
+      outageStartTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

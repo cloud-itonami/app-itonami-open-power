@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Substation } from './Substation.js';
+import type { Feeder } from './Feeder.js';
+import type { MeterReading } from './MeterReading.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,35 @@ import type {
 
 export namespace DistributionTransformer {
   export type PropertyKeys =
-    | 'capacityKva'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFaulty'
-    | 'lastMaintenanceDate'
+    | 'isDecommissioned'
+    | 'name'
     | 'oilTemperatureCelsius'
-    | 'transformerCode'
+    | 'ontologyVerificationState'
+    | 'primaryVoltageKv'
+    | 'ratedCapacityKva'
+    | 'repositoryAnchorId'
+    | 'secondaryVoltageV'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentSubstation: $SingleLinkAccessor<Substation>;
+    readonly meterReadingRecords: MeterReading.ObjectSet;
+    readonly parentFeeder: $SingleLinkAccessor<Feeder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKva'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityKva: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +80,15 @@ export namespace DistributionTransformer {
     /**
      *   property status: active
      *
-     *   display name: 'IsFaulty'
+     *   display name: 'IsDecommissioned'
      */
-    readonly isFaulty: $PropType['boolean'] | undefined;
+    readonly isDecommissioned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'Name'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly name: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +98,33 @@ export namespace DistributionTransformer {
     /**
      *   property status: active
      *
-     *   display name: 'TransformerCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly transformerCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrimaryVoltageKv'
+     */
+    readonly primaryVoltageKv: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RatedCapacityKva'
+     */
+    readonly ratedCapacityKva: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SecondaryVoltageV'
+     */
+    readonly secondaryVoltageV: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface DistributionTransformer extends $ObjectTypeDefinition {
     strictProps: DistributionTransformer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DistributionTransformer';
-    description: 'A distribution transformer that steps down voltage from medium to low voltage for customer supply.';
+    description: 'A distribution transformer that steps down voltage from medium to low voltage for consumer delivery.';
     displayName: 'Distribution Transformer';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface DistributionTransformer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSubstation: $ObjectMetadata.Link<Substation, false>;
+      meterReadingRecords: $ObjectMetadata.Link<MeterReading, true>;
+      parentFeeder: $ObjectMetadata.Link<Feeder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +192,9 @@ export interface DistributionTransformer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKva'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityKva: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +228,15 @@ export interface DistributionTransformer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFaulty'
+       *   display name: 'IsDecommissioned'
        */
-      isFaulty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'Name'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      name: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +246,33 @@ export interface DistributionTransformer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TransformerCode'
+       *   display name: 'OntologyVerificationState'
        */
-      transformerCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrimaryVoltageKv'
+       */
+      primaryVoltageKv: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RatedCapacityKva'
+       */
+      ratedCapacityKva: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SecondaryVoltageV'
+       */
+      secondaryVoltageV: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

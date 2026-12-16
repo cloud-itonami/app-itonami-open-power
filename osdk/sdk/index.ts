@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DistributionTransformer,
   Feeder,
+  RepositoryAnchor,
   GridAsset,
   MeterReading,
+  SekaiShushuDomain,
   OutageEvent,
   Substation,
 } from './ontology/objects.js';

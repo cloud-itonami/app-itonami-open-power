@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { OutageEvent } from './OutageEvent.js';
 import type { Substation } from './Substation.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,48 +18,47 @@ import type {
 
 export namespace GridAsset {
   export type PropertyKeys =
-    | 'assetTag'
-    | 'conditionScore'
+    | 'assetType'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decommissionDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'geographicLat'
+    | 'geographicLon'
     | 'governanceStatus'
     | 'installDate'
-    | 'isInService'
+    | 'isCritical'
+    | 'lastMaintenanceDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly substationRecords: Substation.ObjectSet;
+    readonly outageEventRecords: OutageEvent.ObjectSet;
+    readonly parentSubstation: $SingleLinkAccessor<Substation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetTag'
+     *   display name: 'AssetType'
      */
-    readonly assetTag: $PropType['string'] | undefined;
+    readonly assetType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConditionScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly conditionScore: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecommissionDate'
-     */
-    readonly decommissionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,6 +80,18 @@ export namespace GridAsset {
     /**
      *   property status: active
      *
+     *   display name: 'GeographicLat'
+     */
+    readonly geographicLat: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GeographicLon'
+     */
+    readonly geographicLon: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,9 +104,27 @@ export namespace GridAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsInService'
+     *   display name: 'IsCritical'
      */
-    readonly isInService: $PropType['boolean'] | undefined;
+    readonly isCritical: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastMaintenanceDate'
+     */
+    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface GridAsset extends $ObjectTypeDefinition {
     strictProps: GridAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GridAsset';
-    description: 'A generic grid asset record used for inventory tracking across substations, feeders, and transformers.';
+    description: 'A generic grid asset such as a circuit breaker, switch, pole, or cable segment within the distribution network.';
     displayName: 'Grid Asset';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface GridAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      substationRecords: $ObjectMetadata.Link<Substation, true>;
+      outageEventRecords: $ObjectMetadata.Link<OutageEvent, true>;
+      parentSubstation: $ObjectMetadata.Link<Substation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,27 +192,21 @@ export interface GridAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetTag'
+       *   display name: 'AssetType'
        */
-      assetTag: $PropertyDef<'string', 'nullable', 'single'>;
+      assetType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConditionScore'
+       *   display name: 'CanonicalTargetId'
        */
-      conditionScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecommissionDate'
-       */
-      decommissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +228,18 @@ export interface GridAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeographicLat'
+       */
+      geographicLat: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GeographicLon'
+       */
+      geographicLon: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +252,27 @@ export interface GridAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInService'
+       *   display name: 'IsCritical'
        */
-      isInService: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastMaintenanceDate'
+       */
+      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

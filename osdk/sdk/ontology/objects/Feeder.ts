@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Substation } from './Substation.js';
-import type { OutageEvent } from './OutageEvent.js';
-import type { MeterReading } from './MeterReading.js';
+import type { DistributionTransformer } from './DistributionTransformer.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +18,34 @@ import type {
 
 export namespace Feeder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feederCode'
+    | 'feederType'
     | 'governanceStatus'
-    | 'isUnderMaintenance'
     | 'lastInspectionDate'
     | 'lengthKm'
     | 'maxLoadAmps'
+    | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meterReadingRecords: MeterReading.ObjectSet;
-    readonly outageRecords: OutageEvent.ObjectSet;
     readonly parentSubstation: $SingleLinkAccessor<Substation>;
+    readonly transformerRecords: DistributionTransformer.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +73,15 @@ export namespace Feeder {
     /**
      *   property status: active
      *
-     *   display name: 'FeederCode'
+     *   display name: 'FeederType'
      */
-    readonly feederCode: $PropType['string'] | undefined;
+    readonly feederType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsUnderMaintenance'
-     */
-    readonly isUnderMaintenance: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -99,6 +100,24 @@ export namespace Feeder {
      *   display name: 'MaxLoadAmps'
      */
     readonly maxLoadAmps: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Name'
+     */
+    readonly name: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface Feeder extends $ObjectTypeDefinition {
     strictProps: Feeder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Feeder';
-    description: 'A distribution feeder line that delivers power from a substation to downstream loads.';
+    description: 'A distribution feeder that branches from a substation and delivers power to downstream grid assets and consumers.';
     displayName: 'Feeder';
     icon: {
       type: 'blueprint';
@@ -150,20 +169,25 @@ export interface Feeder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meterReadingRecords: $ObjectMetadata.Link<MeterReading, true>;
-      outageRecords: $ObjectMetadata.Link<OutageEvent, true>;
       parentSubstation: $ObjectMetadata.Link<Substation, false>;
+      transformerRecords: $ObjectMetadata.Link<DistributionTransformer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +215,15 @@ export interface Feeder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeederCode'
+       *   display name: 'FeederType'
        */
-      feederCode: $PropertyDef<'string', 'nullable', 'single'>;
+      feederType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsUnderMaintenance'
-       */
-      isUnderMaintenance: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,6 +242,24 @@ export interface Feeder extends $ObjectTypeDefinition {
        *   display name: 'MaxLoadAmps'
        */
       maxLoadAmps: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Name'
+       */
+      name: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

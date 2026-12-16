@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-open-power")
   (:iri-base "https://itonami.cloud/ns/open-power-distribution-grid#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :open-power-distribution-grid/Substation
     (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/substationCode :open-power-distribution-grid/capacityKva :open-power-distribution-grid/voltageLevelKv :open-power-distribution-grid/commissionDate :open-power-distribution-grid/isActive])
-    (:invariant "Every OutageEvent must have a non-empty outageClassification matching one of the DMN-defined categories.")
-    (:meaning "Domain classifier for outage events based on DMN decision table"))
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/name :open-power-distribution-grid/voltageLevelKv :open-power-distribution-grid/capacityMva :open-power-distribution-grid/commissionDate :open-power-distribution-grid/isOperational])
+    (:invariant "Every substation must have a valid voltageLevelKv and capacityMva; isOperational must be explicitly set at commission time.")
+    (:meaning "Registry of all substations in the distribution grid with operational status tracking."))
 
   (class :open-power-distribution-grid/Feeder
     (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/feederCode :open-power-distribution-grid/lengthKm :open-power-distribution-grid/maxLoadAmps :open-power-distribution-grid/lastInspectionDate :open-power-distribution-grid/isUnderMaintenance])
-    (:invariant "A Feeder must be linked to exactly one parent Substation; a Substation may have zero or more Feeder records.")
-    (:meaning "Structural relationship between substations and their downstream feeders"))
-
-  (class :open-power-distribution-grid/OutageEvent
-    (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
-    (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/outageClassification :open-power-distribution-grid/startTimestamp :open-power-distribution-grid/endTimestamp :open-power-distribution-grid/affectedCustomersCount :open-power-distribution-grid/isResolved])
-    (:invariant "A MeterReading with isEstimated=true must have readingQuality set to 'estimated' or 'estimated-revised'.")
-    (:meaning "Validation gate for meter reading data integrity"))
-
-  (class :open-power-distribution-grid/MeterReading
-    (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
-    (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/meterSerial :open-power-distribution-grid/kwhConsumed :open-power-distribution-grid/readingTimestamp :open-power-distribution-grid/readingQuality :open-power-distribution-grid/isEstimated])
-    (:invariant "A DistributionTransformer with isFaulty=true must have a maintenance action scheduled within 30 days of the fault detection.")
-    (:meaning "Operational health assessment for distribution transformers"))
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/name :open-power-distribution-grid/feederType :open-power-distribution-grid/lengthKm :open-power-distribution-grid/maxLoadAmps :open-power-distribution-grid/lastInspectionDate])
+    (:invariant "A feeder must be linked to exactly one parent substation; orphan feeders without a parent substation are invalid.")
+    (:meaning "Topology model connecting feeders to their parent substations and downstream transformers."))
 
   (class :open-power-distribution-grid/DistributionTransformer
     (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/transformerCode :open-power-distribution-grid/capacityKva :open-power-distribution-grid/oilTemperatureCelsius :open-power-distribution-grid/lastMaintenanceDate :open-power-distribution-grid/isFaulty])
-    (:invariant "A GridAsset with isInService=false must have a non-null decommissionDate; a GridAsset with isInService=true must have a null decommissionDat")
-    (:meaning "Lifecycle state machine for grid asset inventory management"))
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/name :open-power-distribution-grid/ratedCapacityKva :open-power-distribution-grid/primaryVoltageKv :open-power-distribution-grid/secondaryVoltageV :open-power-distribution-grid/oilTemperatureCelsius :open-power-distribution-grid/isDecommissioned])
+    (:invariant "oilTemperatureCelsius must remain below the thermal threshold; readings above threshold trigger maintenance scheduling.")
+    (:meaning "Monitors distribution transformer health indicators including oil temperature and load capacity."))
 
   (class :open-power-distribution-grid/GridAsset
     (:extends [:kotoba/Resource])
-    (:implements [:open-power-distribution-grid/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-power-distribution-grid/entityId)
-    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/assetTag :open-power-distribution-grid/installDate :open-power-distribution-grid/decommissionDate :open-power-distribution-grid/conditionScore :open-power-distribution-grid/isInService])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A generic grid asset record used for inventory tracking across substations, feeders, and transformers."))
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/assetType :open-power-distribution-grid/installDate :open-power-distribution-grid/lastMaintenanceDate :open-power-distribution-grid/isCritical :open-power-distribution-grid/geographicLat :open-power-distribution-grid/geographicLon])
+    (:invariant "severity must match one of the allowed DMN classifications; durationMinutes must be non-negative.")
+    (:meaning "Classifies and tracks outage events using the DMN decision table (dmn/outage-class.dmn)."))
+
+  (class :open-power-distribution-grid/MeterReading
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :open-power-distribution-grid/entityId)
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/readingValueKwh :open-power-distribution-grid/readingTimestamp :open-power-distribution-grid/meterId :open-power-distribution-grid/isEstimated :open-power-distribution-grid/qualityFlag])
+    (:invariant "readingValueKwh must be non-negative; isEstimated readings must be flagged for review within 24 hours.")
+    (:meaning "Validates meter reading data quality and flags estimated or suspect readings."))
+
+  (class :open-power-distribution-grid/OutageEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :open-power-distribution-grid/entityId)
+    (:required [:open-power-distribution-grid/entityId :open-power-distribution-grid/outageStartTime :open-power-distribution-grid/outageEndTime :open-power-distribution-grid/affectedCustomersCount :open-power-distribution-grid/durationMinutes :open-power-distribution-grid/severity :open-power-distribution-grid/isResolved])
+    (:invariant "A decommissioned grid asset cannot have new maintenance scheduled; isCritical assets require mandatory decommission review.")
+    (:meaning "Manages the full lifecycle of grid assets from installation through maintenance to decommission."))
 
   (relation :open-power-distribution-grid/substationFeeder
     (:from :open-power-distribution-grid/Substation)
     (:to :open-power-distribution-grid/Feeder)
     (:foreign-key :open-power-distribution-grid/entityId))
 
-  (relation :open-power-distribution-grid/feederOutageEvent
+  (relation :open-power-distribution-grid/feederDistributionTransformer
     (:from :open-power-distribution-grid/Feeder)
-    (:to :open-power-distribution-grid/OutageEvent)
-    (:foreign-key :open-power-distribution-grid/entityId))
-
-  (relation :open-power-distribution-grid/feederMeterReading
-    (:from :open-power-distribution-grid/Feeder)
-    (:to :open-power-distribution-grid/MeterReading)
-    (:foreign-key :open-power-distribution-grid/entityId))
-
-  (relation :open-power-distribution-grid/substationDistributionTransformer
-    (:from :open-power-distribution-grid/Substation)
     (:to :open-power-distribution-grid/DistributionTransformer)
     (:foreign-key :open-power-distribution-grid/entityId))
 
-  (relation :open-power-distribution-grid/gridAssetSubstation
-    (:from :open-power-distribution-grid/GridAsset)
-    (:to :open-power-distribution-grid/Substation)
+  (relation :open-power-distribution-grid/distributionTransformerMeterReading
+    (:from :open-power-distribution-grid/DistributionTransformer)
+    (:to :open-power-distribution-grid/MeterReading)
     (:foreign-key :open-power-distribution-grid/entityId))
 
-  (action :open-power-distribution-grid/report-outage
-    (:target :open-power-distribution-grid/OutageEvent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new outage event record and classifies it according to the DMN outage-class decision table."))
+  (relation :open-power-distribution-grid/gridAssetOutageEvent
+    (:from :open-power-distribution-grid/GridAsset)
+    (:to :open-power-distribution-grid/OutageEvent)
+    (:foreign-key :open-power-distribution-grid/entityId))
+
+  (relation :open-power-distribution-grid/substationGridAsset
+    (:from :open-power-distribution-grid/Substation)
+    (:to :open-power-distribution-grid/GridAsset)
+    (:foreign-key :open-power-distribution-grid/entityId))
+
+  (cross-relation :open-power-distribution-grid/openPowerDistributionGridToRepositoryAnchor
+    (:from :open-power-distribution-grid/Substation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :open-power-distribution-grid/repositoryAnchorId))
+
+  (cross-relation :open-power-distribution-grid/openPowerDistributionGridToCanonicalParent
+    (:from :open-power-distribution-grid/Substation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :open-power-distribution-grid/canonicalTargetId))
 
   (action :open-power-distribution-grid/define-feeder
     (:target :open-power-distribution-grid/Feeder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new feeder line in the distribution grid and associates it with a parent substation."))
+    (:meaning "Create and register a new distribution feeder linked to a parent substation, validating voltage and capacity parameters."))
+
+  (action :open-power-distribution-grid/report-outage
+    (:target :open-power-distribution-grid/OutageEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new outage event with start time, severity classification, and affected asset references."))
 
   (action :open-power-distribution-grid/record-meter-reading
     (:target :open-power-distribution-grid/MeterReading)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a new meter reading against a feeder and validates the reading quality classification."))
-
-  (action :open-power-distribution-grid/schedule-transformer-maintenance
-    (:target :open-power-distribution-grid/DistributionTransformer)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates the maintenance date on a distribution transformer and flags maintenance status."))
+    (:meaning "Log a new meter reading against a distribution transformer, validating reading value and timestamp."))
 
   (action :open-power-distribution-grid/decommission-grid-asset
     (:target :open-power-distribution-grid/GridAsset)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a grid asset as decommissioned and records the decommission date."))
+    (:meaning "Mark a grid asset as decommissioned, updating its operational status and recording the decommission date."))
+
+  (action :open-power-distribution-grid/schedule-transformer-maintenance
+    (:target :open-power-distribution-grid/DistributionTransformer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule preventive maintenance for a distribution transformer based on oil temperature and load history."))
 
 )

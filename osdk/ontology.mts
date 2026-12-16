@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-open-power under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objSubstation = defineObject({
   apiName: "Substation",
   displayName: "Substation",
   pluralDisplayName: "Substations",
-  description: "A physical substation node in the distribution grid that transforms and distributes power to downstream feeders.",
+  description: "A physical substation in the distribution grid that houses transformers and serves as a node connecting upstream transmission to downstream feeders.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    substationCode: str(),
-    capacityKva: dbl(),
+    name: str(),
     voltageLevelKv: dbl(),
+    capacityMva: dbl(),
     commissionDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isOperational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,69 +155,24 @@ export const objFeeder = defineObject({
   apiName: "Feeder",
   displayName: "Feeder",
   pluralDisplayName: "Feeders",
-  description: "A distribution feeder line that delivers power from a substation to downstream loads.",
+  description: "A distribution feeder that branches from a substation and delivers power to downstream grid assets and consumers.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    feederCode: str(),
+    name: str(),
+    feederType: str(),
     lengthKm: dbl(),
     maxLoadAmps: dbl(),
     lastInspectionDate: ts(),
-    isUnderMaintenance: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objOutageEvent = defineObject({
-  apiName: "OutageEvent",
-  displayName: "Outage Event",
-  pluralDisplayName: "Outage Events",
-  description: "A recorded power outage event affecting one or more feeders or substations.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    outageClassification: str(),
-    startTimestamp: ts(),
-    endTimestamp: ts(),
-    affectedCustomersCount: int(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMeterReading = defineObject({
-  apiName: "MeterReading",
-  displayName: "Meter Reading",
-  pluralDisplayName: "Meter Readings",
-  description: "A recorded meter reading from a distribution transformer or customer meter.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    meterSerial: str(),
-    kwhConsumed: dbl(),
-    readingTimestamp: ts(),
-    readingQuality: str(),
-    isEstimated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +182,25 @@ export const objDistributionTransformer = defineObject({
   apiName: "DistributionTransformer",
   displayName: "Distribution Transformer",
   pluralDisplayName: "Distribution Transformers",
-  description: "A distribution transformer that steps down voltage from medium to low voltage for customer supply.",
+  description: "A distribution transformer that steps down voltage from medium to low voltage for consumer delivery.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    transformerCode: str(),
-    capacityKva: dbl(),
+    name: str(),
+    ratedCapacityKva: dbl(),
+    primaryVoltageKv: dbl(),
+    secondaryVoltageV: dbl(),
     oilTemperatureCelsius: dbl(),
-    lastMaintenanceDate: ts(),
-    isFaulty: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isDecommissioned: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +210,80 @@ export const objGridAsset = defineObject({
   apiName: "GridAsset",
   displayName: "Grid Asset",
   pluralDisplayName: "Grid Assets",
-  description: "A generic grid asset record used for inventory tracking across substations, feeders, and transformers.",
+  description: "A generic grid asset such as a circuit breaker, switch, pole, or cable segment within the distribution network.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    assetTag: str(),
+    assetType: str(),
     installDate: ts(),
-    decommissionDate: ts(),
-    conditionScore: int(),
-    isInService: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastMaintenanceDate: ts(),
+    isCritical: bool(),
+    geographicLat: dbl(),
+    geographicLon: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMeterReading = defineObject({
+  apiName: "MeterReading",
+  displayName: "Meter Reading",
+  pluralDisplayName: "Meter Readings",
+  description: "A recorded meter reading capturing energy consumption data at a specific point in time for billing and load analysis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    readingValueKwh: dbl(),
+    readingTimestamp: ts(),
+    meterId: str(),
+    isEstimated: bool(),
+    qualityFlag: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOutageEvent = defineObject({
+  apiName: "OutageEvent",
+  displayName: "Outage Event",
+  pluralDisplayName: "Outage Events",
+  description: "A recorded power outage event tracking the occurrence, scope, and resolution of a distribution grid interruption.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    outageStartTime: ts(),
+    outageEndTime: ts(),
+    affectedCustomersCount: int(),
+    durationMinutes: int(),
+    severity: str(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -247,56 +312,10 @@ export const linkSubstationFeeder = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFeederOutageEvent = defineLink({
-  apiName: "feederOutageEvent",
+export const linkFeederDistributionTransformer = defineLink({
+  apiName: "feederDistributionTransformer",
   one: {
     object: objFeeder,
-    metadata: {
-      apiName: "outageRecords",
-      displayName: "outageRecords",
-      pluralDisplayName: "outageRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objOutageEvent,
-    metadata: {
-      apiName: "parentFeeder",
-      displayName: "parentFeeder",
-      pluralDisplayName: "parentFeeder",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFeederMeterReading = defineLink({
-  apiName: "feederMeterReading",
-  one: {
-    object: objFeeder,
-    metadata: {
-      apiName: "meterReadingRecords",
-      displayName: "meterReadingRecords",
-      pluralDisplayName: "meterReadingRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMeterReading,
-    metadata: {
-      apiName: "parentFeeder",
-      displayName: "parentFeeder",
-      pluralDisplayName: "parentFeeder",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSubstationDistributionTransformer = defineLink({
-  apiName: "substationDistributionTransformer",
-  one: {
-    object: objSubstation,
     metadata: {
       apiName: "transformerRecords",
       displayName: "transformerRecords",
@@ -307,28 +326,51 @@ export const linkSubstationDistributionTransformer = defineLink({
   toMany: {
     object: objDistributionTransformer,
     metadata: {
-      apiName: "parentSubstation",
-      displayName: "parentSubstation",
-      pluralDisplayName: "parentSubstation",
+      apiName: "parentFeeder",
+      displayName: "parentFeeder",
+      pluralDisplayName: "parentFeeder",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGridAssetSubstation = defineLink({
-  apiName: "gridAssetSubstation",
+export const linkDistributionTransformerMeterReading = defineLink({
+  apiName: "distributionTransformerMeterReading",
   one: {
-    object: objGridAsset,
+    object: objDistributionTransformer,
     metadata: {
-      apiName: "substationRecords",
-      displayName: "substationRecords",
-      pluralDisplayName: "substationRecords",
+      apiName: "meterReadingRecords",
+      displayName: "meterReadingRecords",
+      pluralDisplayName: "meterReadingRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSubstation,
+    object: objMeterReading,
+    metadata: {
+      apiName: "parentTransformer",
+      displayName: "parentTransformer",
+      pluralDisplayName: "parentTransformer",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGridAssetOutageEvent = defineLink({
+  apiName: "gridAssetOutageEvent",
+  one: {
+    object: objGridAsset,
+    metadata: {
+      apiName: "outageEventRecords",
+      displayName: "outageEventRecords",
+      pluralDisplayName: "outageEventRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOutageEvent,
     metadata: {
       apiName: "parentGridAsset",
       displayName: "parentGridAsset",
@@ -339,17 +381,86 @@ export const linkGridAssetSubstation = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionReportOutage = defineCreateObjectAction({
-  objectType: objOutageEvent,
-  apiName: "report-outage",
-  displayName: "Report Outage",
-  description: "Creates a new outage event record and classifies it according to the DMN outage-class decision table.",
+export const linkSubstationGridAsset = defineLink({
+  apiName: "substationGridAsset",
+  one: {
+    object: objSubstation,
+    metadata: {
+      apiName: "gridAssetRecords",
+      displayName: "gridAssetRecords",
+      pluralDisplayName: "gridAssetRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGridAsset,
+    metadata: {
+      apiName: "parentSubstation",
+      displayName: "parentSubstation",
+      pluralDisplayName: "parentSubstation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openPowerDistributionGridToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "openPowerDistributionGridGovernedRecords",
+      displayName: "openPowerDistributionGridGovernedRecords",
+      pluralDisplayName: "openPowerDistributionGridGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubstation,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "openPowerDistributionGridToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openPowerDistributionGridDomainItems",
+      displayName: "openPowerDistributionGridDomainItems",
+      pluralDisplayName: "openPowerDistributionGridDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubstation,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionDefineFeeder = defineCreateObjectAction({
+  objectType: objFeeder,
+  apiName: "define-feeder",
+  displayName: "Define Feeder",
+  description: "Create and register a new distribution feeder linked to a parent substation, validating voltage and capacity parameters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    outageClassification: reqStr(),
-    startTimestamp: reqTs(),
-    endTimestamp: reqTs(),
+    name: reqStr(),
+    feederType: reqStr(),
+    lengthKm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,17 +469,17 @@ export const actionReportOutage = defineCreateObjectAction({
   },
 });
 
-export const actionDefineFeeder = defineCreateObjectAction({
-  objectType: objFeeder,
-  apiName: "define-feeder",
-  displayName: "Define Feeder",
-  description: "Registers a new feeder line in the distribution grid and associates it with a parent substation.",
+export const actionReportOutage = defineCreateObjectAction({
+  objectType: objOutageEvent,
+  apiName: "report-outage",
+  displayName: "Report Outage",
+  description: "Record a new outage event with start time, severity classification, and affected asset references.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    feederCode: reqStr(),
-    lengthKm: reqDbl(),
-    maxLoadAmps: reqDbl(),
+    outageStartTime: reqTs(),
+    outageEndTime: reqTs(),
+    affectedCustomersCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,32 +492,13 @@ export const actionRecordMeterReading = defineCreateObjectAction({
   objectType: objMeterReading,
   apiName: "record-meter-reading",
   displayName: "Record Meter Reading",
-  description: "Logs a new meter reading against a feeder and validates the reading quality classification.",
+  description: "Log a new meter reading against a distribution transformer, validating reading value and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    meterSerial: reqStr(),
-    kwhConsumed: reqDbl(),
+    readingValueKwh: reqDbl(),
     readingTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionScheduleTransformerMaintenance = defineCreateObjectAction({
-  objectType: objDistributionTransformer,
-  apiName: "schedule-transformer-maintenance",
-  displayName: "Schedule Transformer Maintenance",
-  description: "Updates the maintenance date on a distribution transformer and flags maintenance status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    transformerCode: reqStr(),
-    capacityKva: reqDbl(),
-    oilTemperatureCelsius: reqDbl(),
+    meterId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +511,32 @@ export const actionDecommissionGridAsset = defineCreateObjectAction({
   objectType: objGridAsset,
   apiName: "decommission-grid-asset",
   displayName: "Decommission Grid Asset",
-  description: "Marks a grid asset as decommissioned and records the decommission date.",
+  description: "Mark a grid asset as decommissioned, updating its operational status and recording the decommission date.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assetTag: reqStr(),
+    assetType: reqStr(),
     installDate: reqTs(),
-    decommissionDate: reqTs(),
+    lastMaintenanceDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionScheduleTransformerMaintenance = defineCreateObjectAction({
+  objectType: objDistributionTransformer,
+  apiName: "schedule-transformer-maintenance",
+  displayName: "Schedule Transformer Maintenance",
+  description: "Schedule preventive maintenance for a distribution transformer based on oil temperature and load history.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    name: reqStr(),
+    ratedCapacityKva: reqDbl(),
+    primaryVoltageKv: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

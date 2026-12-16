@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Feeder } from './Feeder.js';
-import type { DistributionTransformer } from './DistributionTransformer.js';
 import type { GridAsset } from './GridAsset.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +20,42 @@ import type {
 
 export namespace Substation {
   export type PropertyKeys =
-    | 'capacityKva'
+    | 'canonicalTargetId'
+    | 'capacityMva'
     | 'commissionDate'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'substationCode'
+    | 'isOperational'
+    | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'voltageLevelKv';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly feederRecords: Feeder.ObjectSet;
-    readonly parentGridAsset: $SingleLinkAccessor<GridAsset>;
-    readonly transformerRecords: DistributionTransformer.ObjectSet;
+    readonly gridAssetRecords: GridAsset.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKva'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityKva: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityMva'
+     */
+    readonly capacityMva: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +95,27 @@ export namespace Substation {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsOperational'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubstationCode'
+     *   display name: 'Name'
      */
-    readonly substationCode: $PropType['string'] | undefined;
+    readonly name: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +164,7 @@ export interface Substation extends $ObjectTypeDefinition {
     strictProps: Substation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Substation';
-    description: 'A physical substation node in the distribution grid that transforms and distributes power to downstream feeders.';
+    description: 'A physical substation in the distribution grid that houses transformers and serves as a node connecting upstream transmission to downstream feeders.';
     displayName: 'Substation';
     icon: {
       type: 'blueprint';
@@ -150,15 +173,16 @@ export interface Substation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       feederRecords: $ObjectMetadata.Link<Feeder, true>;
-      parentGridAsset: $ObjectMetadata.Link<GridAsset, false>;
-      transformerRecords: $ObjectMetadata.Link<DistributionTransformer, true>;
+      gridAssetRecords: $ObjectMetadata.Link<GridAsset, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +191,15 @@ export interface Substation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKva'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityKva: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityMva'
+       */
+      capacityMva: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +239,27 @@ export interface Substation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsOperational'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubstationCode'
+       *   display name: 'Name'
        */
-      substationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      name: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

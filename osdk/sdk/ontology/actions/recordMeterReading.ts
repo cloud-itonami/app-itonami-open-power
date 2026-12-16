@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordMeterReading {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,20 +53,20 @@ export namespace recordMeterReading {
       nullable: true;
       type: 'boolean';
     };
-    kwhConsumed: {
-      displayName: 'KwhConsumed';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    meterSerial: {
-      displayName: 'MeterSerial';
+    meterId: {
+      displayName: 'MeterId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    readingQuality: {
-      displayName: 'ReadingQuality';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    qualityFlag: {
+      displayName: 'QualityFlag';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -70,6 +76,18 @@ export namespace recordMeterReading {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    readingValueKwh: {
+      displayName: 'ReadingValueKwh';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace recordMeterReading {
   };
 
   /**
-   * Logs a new meter reading against a feeder and validates the reading quality classification.
+   * Log a new meter reading against a distribution transformer, validating reading value and timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +121,17 @@ export namespace recordMeterReading {
 
     readonly isEstimated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly kwhConsumed: ActionParam.PrimitiveType<'double'>;
+    readonly meterId: ActionParam.PrimitiveType<'string'>;
 
-    readonly meterSerial: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly readingQuality?: ActionParam.PrimitiveType<'string'> | null;
+    readonly qualityFlag?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly readingTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly readingValueKwh: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordMeterReading {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a new meter reading against a feeder and validates the reading quality classification.
+     * Log a new meter reading against a distribution transformer, validating reading value and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordMeterReading.Params,
@@ -132,29 +156,32 @@ export namespace recordMeterReading {
 }
 
 /**
- * Logs a new meter reading against a feeder and validates the reading quality classification.
+ * Log a new meter reading against a distribution transformer, validating reading value and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isEstimated]
- * @param {ActionParam.PrimitiveType<"double">} kwhConsumed
- * @param {ActionParam.PrimitiveType<"string">} meterSerial
- * @param {ActionParam.PrimitiveType<"string">} [readingQuality]
+ * @param {ActionParam.PrimitiveType<"string">} meterId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [qualityFlag]
  * @param {ActionParam.PrimitiveType<"timestamp">} readingTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} readingValueKwh
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordMeterReading extends ActionDefinition<recordMeterReading.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordMeterReading';
-    description: 'Logs a new meter reading against a feeder and validates the reading quality classification.';
+    description: 'Log a new meter reading against a distribution transformer, validating reading value and timestamp.';
     displayName: 'Record Meter Reading';
     modifiedEntities: {
       MeterReading: {
